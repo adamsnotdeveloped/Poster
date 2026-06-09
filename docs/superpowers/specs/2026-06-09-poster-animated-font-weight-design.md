@@ -1,0 +1,91 @@
+# Poster Animated Font Weight & Sottotitolo Rotation
+
+## Goal
+
+Create an HTML page that displays the existing poster SVG with smooth, continuous oscillation of the `font-variation-settings: 'wght'` property on the `#lorem` text element, and continuous angle oscillation of the `#sottotitolo` text element.
+
+## Approach
+
+**Inline SVG + `@font-face` + `requestAnimationFrame`.** The SVG content is inlined into the HTML. The variable font is loaded via `@font-face`. JavaScript drives the weight animation.
+
+## Files
+
+- `index.html` — single HTML file containing: inline SVG, `@font-face` declaration, and animation JS
+- `Acumin-Variable-Concept.ttf` — variable font (unchanged, already in repo)
+- `poster.svg` — kept as source (not modified)
+
+## Font Loading
+
+```css
+@font-face {
+  font-family: 'Acumin Variable Concept';
+  src: url('Acumin-Variable-Concept.ttf') format('truetype');
+  font-weight: 100 900;
+}
+```
+
+The `font-family` value matches the SVG's existing fallback font name (`'Acumin Variable Concept'` in `cls-1`, `cls-2`, `cls-3`), so no SVG changes are needed for font loading.
+
+## Animation (Font Weight)
+
+- **Target element:** `<text id="lorem">` inside the SVG
+- **Property:** `font-variation-settings: 'wght' <value>`
+- **Range:** 100 to 900 (oscillating)
+- **Period:** 10 seconds per full cycle (100 → 900 → 100)
+- **Easing:** Pure sine wave for smooth continuous oscillation
+
+Formula: `wght = 500 + 400 * sin(t * 2π / 10000)`
+
+## Animation Loop
+
+A single `requestAnimationFrame` loop drives both animations. Each frame:
+1. Compute `t = time / PERIOD` from `performance.now()` (aliased as the `time` argument passed to the rAF callback)
+2. Compute `wght = 500 + 400 * sin(t * 2π)` and apply to `#lorem.style.fontVariationSettings`
+3. Compute `angle = 10 * sin(t * 2π)` and apply to `#sottotitolo.setAttribute('transform', …)`
+
+## Sottotitolo Rotation
+
+- **Target element:** `<text id="sottotitolo">` inside the SVG
+- **Property:** `transform` attribute (rotation component only; existing translation is preserved)
+- **Range:** -10° to +10° (oscillating)
+- **Period:** 10 seconds per full cycle (-10° → +10° → -10°), matching the font-weight animation
+- **Easing:** Pure sine wave, same `t` value as font-weight animation
+
+Formula: `angle = 10 * sin(t * 2π / 10000)`
+
+The existing transform `translate(72.39 587.63)` is preserved; rotation is appended:
+```
+transform="translate(72.39 587.63) rotate(angle)"
+```
+
+Rotation origin is the start of the text element (local (0,0)), creating a natural pendulum effect.
+
+## SVG Modifications
+
+The `cls-1` class uses `font-family: 'AcuminConcept_268.000wght', 'Acumin Variable Concept';` — the animation applies the weight value directly via inline `font-variation-settings`, which overrides the class-level setting. No SVG file changes are required.
+
+## HTML Structure
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      @font-face { ... }
+      /* optional body styling */
+    </style>
+  </head>
+  <body>
+    <!-- inline SVG content -->
+    <script>
+      // animation logic
+    </script>
+  </body>
+</html>
+```
+
+## Out of Scope
+
+- No animation on `#testo` text element
+- No UI controls (start/stop/speed)
+- No other variable axes (`wdth`, `slnt`) — only `wght`
