@@ -1706,6 +1706,7 @@
   } else {
     const PERIOD = 10000;
     const SLNT_PERIOD = 5000;
+    const testoTspans = testo.querySelectorAll('tspan');
     const MIN_WGHT = 100;
     const MAX_WGHT = 900;
     const RANGE = MAX_WGHT - MIN_WGHT;
@@ -1722,7 +1723,10 @@
       const wdth = WDTH_MID + WDTH_AMP * Math.sin(t * 2 * Math.PI);
       lorem.style.fontVariationSettings = "'wght' " + wght;
       sottotitolo.style.fontVariationSettings = "'slnt' " + slant + ", 'wght' 194, 'wdth' 100";
-      testo.style.fontVariationSettings = "'wdth' " + wdth + ", 'wght' 194, 'slnt' 0";
+      const wdthValue = "'wdth' " + wdth + ", 'wght' 194, 'slnt' 0";
+      for (const ts of testoTspans) {
+        ts.style.fontVariationSettings = wdthValue;
+      }
       requestAnimationFrame(animate);
     }
 
