@@ -1707,13 +1707,16 @@
     const MIN_WGHT = 100;
     const MAX_WGHT = 900;
     const RANGE = MAX_WGHT - MIN_WGHT;
+    const BASE_TRANSFORM = 'translate(72.39 587.63)';
 
     function animate(time) {
       const t = time / PERIOD;
       const wght = MIN_WGHT + RANGE * (0.5 + 0.5 * Math.sin(t * 2 * Math.PI));
       const slant = 6 + 6 * Math.sin(t * 2 * Math.PI);
+      const angle = 10 * Math.sin(t * 2 * Math.PI);
       lorem.style.fontVariationSettings = "'wght' " + wght;
       sottotitolo.style.fontVariationSettings = "'slnt' " + slant + ", 'wght' 194, 'wdth' 100";
+      sottotitolo.setAttribute('transform', BASE_TRANSFORM + ' rotate(' + angle + ')');
       requestAnimationFrame(animate);
     }
 
