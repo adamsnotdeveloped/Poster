@@ -1,0 +1,35 @@
+<h2>Hover: che effetto vuoi?</h2>
+<p class="subtitle">Quando passi il mouse sulla moneta, cosa succede?</p>
+
+<div class="section">
+  <div class="options">
+    <div class="option" data-choice="scale" onclick="toggleSelect(this)">
+      <div class="letter">A</div>
+      <div class="content">
+        <h3>Scala (stretch)</h3>
+        <p>La moneta si allarga leggermente (es. scale 1.05) quando il mouse è sopra, torna normale quando esce.</p>
+      </div>
+    </div>
+    <div class="option" data-choice="rotate" onclick="toggleSelect(this)">
+      <div class="letter">B</div>
+      <div class="content">
+        <h3>Leggera rotazione</h3>
+        <p>Ruota di qualche grado seguendo il movimento del mouse (parallasse).</p>
+      </div>
+    </div>
+    <div class="option" data-choice="pulse" onclick="toggleSelect(this)">
+      <div class="letter">C</div>
+      <div class="content">
+        <h3>Pulsazione</h3>
+        <p>La moneta pulsa (scale che oscilla avanti e indietro) finché il mouse è sopra.</p>
+      </div>
+    </div>
+    <div class="option" data-choice="wobble" onclick="toggleSelect(this)">
+      <div class="letter">D</div>
+      <div class="content">
+        <h3>Wobble / stretch</h3>
+        <p>Si "strozza" come elastico: scaleX/scaleY diversi che oscillano brevemente.</p>
+      </div>
+    </div>
+  </div>
+</div>

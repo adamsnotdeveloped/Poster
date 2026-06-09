@@ -1,0 +1,28 @@
+{"type":"server-started","port":62909,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:62909","screen_dir":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content","state_dir":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/state"}
+{"type":"screen-added","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/color-change.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/color-change.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/color-change.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/color-change.html"}
+{"source":"user-event","type":"click","text":"B\n      \n        Colori casuali\n        Ogni spazio genera un colore esadecimale casuale. Sempre diverso.","choice":"random","id":null,"timestamp":1781015888355}
+{"source":"user-event","type":"click","text":"C\n      \n        HSL cycling\n        Spazio incrementa la tinta (hue) di un passo fisso, girando tutto lo spettro.","choice":"hsl-cycle","id":null,"timestamp":1781015892069}
+{"source":"user-event","type":"click","text":"A\n      \n        Paletta fissa\n        Un set di 5-8 colori predefiniti, spazio cicla tra di loro. Prevedibile.","choice":"palette","id":null,"timestamp":1781015893036}
+{"source":"user-event","type":"click","text":"B\n      \n        Colori casuali\n        Ogni spazio genera un colore esadecimale casuale. Sempre diverso.","choice":"random","id":null,"timestamp":1781015893752}
+{"source":"user-event","type":"click","text":"B\n      \n        Colori casuali\n        Ogni spazio genera un colore esadecimale casuale. Sempre diverso.","choice":"random","id":null,"timestamp":1781015894019}
+{"source":"user-event","type":"click","text":"B\n      \n        Colori casuali\n        Ogni spazio genera un colore esadecimale casuale. Sempre diverso.","choice":"random","id":null,"timestamp":1781015894435}
+{"source":"user-event","type":"click","text":"B\n      \n        Colori casuali\n        Ogni spazio genera un colore esadecimale casuale. Sempre diverso.","choice":"random","id":null,"timestamp":1781015894619}
+{"source":"user-event","type":"click","text":"A\n      \n        Paletta fissa\n        Un set di 5-8 colori predefiniti, spazio cicla tra di loro. Prevedibile.","choice":"palette","id":null,"timestamp":1781015918002}
+{"source":"user-event","type":"click","text":"B\n      \n        Colori casuali\n        Ogni spazio genera un colore esadecimale casuale. Sempre diverso.","choice":"random","id":null,"timestamp":1781015919235}
+{"type":"screen-added","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-effect.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-effect.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-effect.html"}
+{"type":"screen-added","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
+{"type":"screen-added","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-v2.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-v2.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-v2.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/hover-v2.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
+{"type":"screen-updated","file":"/Users/aboutadams/Documents/GitHub/Poster/.superpowers/brainstorm/34120-1781015775/content/waiting.html"}
