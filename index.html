@@ -1700,7 +1700,8 @@
 <script>
   const lorem = document.querySelector('#lorem');
   const sottotitolo = document.querySelector('#sottotitolo');
-  if (!lorem || !sottotitolo) {
+  const testo = document.querySelector('#testo');
+  if (!lorem || !sottotitolo || !testo) {
     console.warn('Required SVG elements not found');
   } else {
     const PERIOD = 10000;
@@ -1708,14 +1709,20 @@
     const MIN_WGHT = 100;
     const MAX_WGHT = 900;
     const RANGE = MAX_WGHT - MIN_WGHT;
+    const MIN_WDTH = 50;
+    const MAX_WDTH = 115;
+    const WDTH_MID = (MIN_WDTH + MAX_WDTH) / 2;
+    const WDTH_AMP = (MAX_WDTH - MIN_WDTH) / 2;
 
     function animate(time) {
       const t = time / PERIOD;
       const ts = time / SLNT_PERIOD;
       const wght = MIN_WGHT + RANGE * (0.5 + 0.5 * Math.sin(t * 2 * Math.PI));
       const slant = 6 + 6 * Math.sin(ts * 2 * Math.PI);
+      const wdth = WDTH_MID + WDTH_AMP * Math.sin(t * 2 * Math.PI);
       lorem.style.fontVariationSettings = "'wght' " + wght;
       sottotitolo.style.fontVariationSettings = "'slnt' " + slant + ", 'wght' 194, 'wdth' 100";
+      testo.style.fontVariationSettings = "'wdth' " + wdth + ", 'wght' 194, 'slnt' 0";
       requestAnimationFrame(animate);
     }
 
