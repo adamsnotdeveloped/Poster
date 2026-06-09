@@ -1,8 +1,8 @@
-# Poster Animated Font Weight, Sottotitolo Rotation & Italic Slant
+# Poster Animated Font Weight, Sottotitolo Rotation & Italic Slant, Testo Width
 
 ## Goal
 
-Create an HTML page that displays the existing poster SVG with smooth, continuous oscillation of the `font-variation-settings: 'wght'` property on the `#lorem` text element, and continuous angle oscillation and `slnt` oscillation of the `#sottotitolo` text element.
+Create an HTML page that displays the existing poster SVG with smooth, continuous oscillation of the `font-variation-settings: 'wght'` property on the `#lorem` text element, and continuous angle oscillation and `slnt` oscillation of the `#sottotitolo` text element, and `wdth` oscillation of the `#testo` text element.
 
 ## Approach
 
@@ -39,10 +39,11 @@ Formula: `wght = 500 + 400 * sin(t * 2π / 10000)`
 ## Animation Loop
 
 A single `requestAnimationFrame` loop drives all animations. Each frame:
-1. Compute `t = time / PERIOD` from `performance.now()` (aliased as the `time` argument passed to the rAF callback)
+1. Compute `t = time / PERIOD` (10s) and `ts = time / SLNT_PERIOD` (5s)
 2. Compute `wght = 500 + 400 * sin(t * 2π)` and apply to `#lorem.style.fontVariationSettings`
 3. Compute `angle = 10 * sin(t * 2π)` and apply to `#sottotitolo.setAttribute('transform', …)`
-4. Compute `slant = 6 + 6 * sin(t * 2π)` (range 0–12) and apply to `#sottotitolo.style.fontVariationSettings`
+4. Compute `slant = 6 + 6 * sin(ts * 2π)` (range 0–12) and apply to `#sottotitolo.style.fontVariationSettings`
+5. Compute `wdth = 82.5 + 32.5 * sin(t * 2π)` (range 50–115) and apply to `#testo.style.fontVariationSettings`
 
 ## Sottotitolo Rotation
 
@@ -66,14 +67,29 @@ Rotation origin is the start of the text element (local (0,0)), creating a natur
 - **Target element:** `<text id="sottotitolo">` inside the SVG; value is inherited by all `<tspan>` children
 - **Axis:** `slnt` (slant/italic axis of Acumin Variable Concept)
 - **Range:** 0 (regular) to 12 (full italic)
-- **Period:** 10 seconds per full cycle (0 → 12 → 0), matching other animations
-- **Easing:** Pure sine wave, same `t` value as other animations
+- **Period:** 5 seconds per full cycle (0 → 12 → 0)
+- **Easing:** Pure sine wave, separate `ts` time base
 
-Formula: `slant = 6 + 6 * sin(t * 2π / 10000)`
+Formula: `slant = 6 + 6 * sin(ts * 2π)`, where `ts = time / 5000`
 
 Since inline `fontVariationSettings` overrides the entire property (not just the `slnt` axis), the applied value preserves the class-level `wght` and `wdth`:
 ```
 'slnt' <slant>, 'wght' 194, 'wdth' 100
+```
+
+## Testo Width (wdth)
+
+- **Target element:** `<text id="testo">` inside the SVG; value is inherited by all `<tspan>` children
+- **Axis:** `wdth` (width axis of Acumin Variable Concept)
+- **Range:** 50 (condensed) to 115 (wide)
+- **Period:** 10 seconds per full cycle (50 → 115 → 50)
+- **Easing:** Pure sine wave, same `t` value as other animations
+
+Formula: `wdth = 82.5 + 32.5 * sin(t * 2π / 10000)`
+
+Since inline `fontVariationSettings` overrides the entire property, the applied value preserves the class-level `wght` and `slnt`:
+```
+'wdth' <wdth>, 'wght' 194, 'slnt' 0
 ```
 
 ## SVG Modifications
@@ -102,6 +118,5 @@ The `cls-1` class uses `font-family: 'AcuminConcept_268.000wght', 'Acumin Variab
 
 ## Out of Scope
 
-- No animation on `#testo` text element
 - No UI controls (start/stop/speed)
-- No `wdth` axis animation — only `wght` on `#lorem` and `slnt` on `#sottotitolo`
+- No `#testo` animation on axes other than `wdth`
