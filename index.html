@@ -481,6 +481,19 @@
       .cls-109 {
         letter-spacing: 0em;
       }
+
+      .wobble {
+        animation: wobble 0.5s ease-in-out;
+      }
+
+      @keyframes wobble {
+        0% { transform: scale(1, 1); }
+        15% { transform: scale(1.12, 0.88); }
+        30% { transform: scale(0.94, 1.06); }
+        45% { transform: scale(1.04, 0.96); }
+        60% { transform: scale(0.98, 1.02); }
+        100% { transform: scale(1, 1); }
+      }
     </style>
   </defs>
   <g id="moneta">
@@ -1746,18 +1759,11 @@
   });
 
   const moneta = document.querySelector('#moneta');
-  moneta.style.transition = 'transform 0.3s ease';
-  moneta.addEventListener('mousemove', function(e) {
-    const rect = moneta.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = (e.clientX - cx) / rect.width;
-    const dy = (e.clientY - cy) / rect.height;
-    const angle = dx * -10 + dy * 5;
-    moneta.style.transform = 'rotate(' + angle + 'deg)';
+  moneta.addEventListener('mouseenter', function() {
+    moneta.classList.add('wobble');
   });
-  moneta.addEventListener('mouseleave', function() {
-    moneta.style.transform = 'rotate(0deg)';
+  moneta.addEventListener('animationend', function() {
+    moneta.classList.remove('wobble');
   });
 </script>
 </body>
