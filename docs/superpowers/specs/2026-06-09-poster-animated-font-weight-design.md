@@ -1,8 +1,8 @@
-# Poster Animated Font Weight & Sottotitolo Rotation
+# Poster Animated Font Weight, Sottotitolo Rotation & Italic Slant
 
 ## Goal
 
-Create an HTML page that displays the existing poster SVG with smooth, continuous oscillation of the `font-variation-settings: 'wght'` property on the `#lorem` text element, and continuous angle oscillation of the `#sottotitolo` text element.
+Create an HTML page that displays the existing poster SVG with smooth, continuous oscillation of the `font-variation-settings: 'wght'` property on the `#lorem` text element, and continuous angle oscillation and `slnt` oscillation of the `#sottotitolo` text element.
 
 ## Approach
 
@@ -38,10 +38,11 @@ Formula: `wght = 500 + 400 * sin(t * 2π / 10000)`
 
 ## Animation Loop
 
-A single `requestAnimationFrame` loop drives both animations. Each frame:
+A single `requestAnimationFrame` loop drives all animations. Each frame:
 1. Compute `t = time / PERIOD` from `performance.now()` (aliased as the `time` argument passed to the rAF callback)
 2. Compute `wght = 500 + 400 * sin(t * 2π)` and apply to `#lorem.style.fontVariationSettings`
 3. Compute `angle = 10 * sin(t * 2π)` and apply to `#sottotitolo.setAttribute('transform', …)`
+4. Compute `slant = 6 + 6 * sin(t * 2π)` (range 0–12) and apply to `#sottotitolo.style.fontVariationSettings`
 
 ## Sottotitolo Rotation
 
@@ -59,6 +60,21 @@ transform="translate(72.39 587.63) rotate(angle)"
 ```
 
 Rotation origin is the start of the text element (local (0,0)), creating a natural pendulum effect.
+
+## Sottotitolo Italic (slnt)
+
+- **Target element:** `<text id="sottotitolo">` inside the SVG; value is inherited by all `<tspan>` children
+- **Axis:** `slnt` (slant/italic axis of Acumin Variable Concept)
+- **Range:** 0 (regular) to 12 (full italic)
+- **Period:** 10 seconds per full cycle (0 → 12 → 0), matching other animations
+- **Easing:** Pure sine wave, same `t` value as other animations
+
+Formula: `slant = 6 + 6 * sin(t * 2π / 10000)`
+
+Since inline `fontVariationSettings` overrides the entire property (not just the `slnt` axis), the applied value preserves the class-level `wght` and `wdth`:
+```
+'slnt' <slant>, 'wght' 194, 'wdth' 100
+```
 
 ## SVG Modifications
 
@@ -88,4 +104,4 @@ The `cls-1` class uses `font-family: 'AcuminConcept_268.000wght', 'Acumin Variab
 
 - No animation on `#testo` text element
 - No UI controls (start/stop/speed)
-- No other variable axes (`wdth`, `slnt`) — only `wght`
+- No `wdth` axis animation — only `wght` on `#lorem` and `slnt` on `#sottotitolo`
