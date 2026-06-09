@@ -116,7 +116,21 @@ The `cls-1` class uses `font-family: 'AcuminConcept_268.000wght', 'Acumin Variab
 </html>
 ```
 
+## Moneta Illustration Interactivity
+
+### SPACE → Random Color
+- **Trigger:** `keydown` event on `document` when `key === ' '`
+- **Action:** Generate a random hex color (`#` + 6 random hex digits) and apply as `fill` to every `.cls-4` path inside `#moneta`
+- **Behavior:** Each press produces an independent random color (no cycle/reset)
+
+### HOVER → Parallax Rotation
+- **Trigger:** `mousemove` on `#moneta`
+- **Action:** Calculate mouse position relative to `#moneta`'s center; apply `transform: rotate(angle)` to `#moneta`
+- **Exit:** `mouseleave` resets rotation to 0 with CSS `transition`
+
 ## Out of Scope
 
 - No UI controls (start/stop/speed)
 - No `#testo` animation on axes other than `wdth`
+- No color animation beyond flat fill (no gradients)
+- No stretching beyond rotation (deformation/wobble excluded)
