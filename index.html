@@ -1757,6 +1757,37 @@
     requestAnimationFrame(animateMoneta);
   }
   animateMoneta();
+
+  moneta.addEventListener('click', function(e) {
+    const paths = moneta.querySelectorAll('.cls-4');
+    const origColor = getComputedStyle(paths[0]).fill;
+    let count = 0;
+    const origTransform = moneta.style.transform;
+
+    const glitch = setInterval(() => {
+      count++;
+      moneta.style.transform = `${origTransform} skewX(${(Math.random() - 0.5) * 6}deg)`;
+      paths.forEach(p => {
+        if (Math.random() > 0.35) {
+          p.style.transition = 'none';
+          p.style.transform = `translate(${(Math.random() - 0.5) * 28}px, ${(Math.random() - 0.5) * 18}px)`;
+          p.style.fill = `hsl(${Math.random() * 360}, 85%, 55%)`;
+        } else {
+          p.style.transform = '';
+          p.style.fill = origColor;
+        }
+      });
+      if (count >= 15) {
+        clearInterval(glitch);
+        moneta.style.transform = origTransform;
+        paths.forEach(p => {
+          p.style.transition = 'transform 0.12s, fill 0.12s';
+          p.style.transform = '';
+          p.style.fill = origColor;
+        });
+      }
+    }, 18);
+  });
 </script>
 </body>
 </html>
