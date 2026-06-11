@@ -1747,46 +1747,50 @@
   });
 
   const moneta = document.querySelector('#moneta');
+  const glitchPaths = Array.from(moneta.querySelectorAll('.cls-4'));
+  const origColors = glitchPaths.map(p => getComputedStyle(p).fill);
   let t = 0;
+  let glitching = false;
+  let glitchFrame = 0;
 
   function animateMoneta() {
     t += 0.008;
     const x = Math.sin(t * 0.7) * 300;
     const y = Math.sin(t * 0.5) * 400 + Math.sin(t * 1.2) * 50;
-    moneta.style.transform = `translate(${x}px, ${y}px)`;
-    requestAnimationFrame(animateMoneta);
-  }
-  animateMoneta();
+    let transform = `translate(${x}px, ${y}px)`;
 
-  moneta.addEventListener('click', function(e) {
-    const paths = moneta.querySelectorAll('.cls-4');
-    const origColor = getComputedStyle(paths[0]).fill;
-    let count = 0;
-    const origTransform = moneta.style.transform;
-
-    const glitch = setInterval(() => {
-      count++;
-      moneta.style.transform = `${origTransform} skewX(${(Math.random() - 0.5) * 6}deg)`;
-      paths.forEach(p => {
+    if (glitching) {
+      glitchFrame++;
+      transform += ` skewX(${(Math.random() - 0.5) * 6}deg)`;
+      glitchPaths.forEach((p, i) => {
         if (Math.random() > 0.35) {
           p.style.transition = 'none';
           p.style.transform = `translate(${(Math.random() - 0.5) * 28}px, ${(Math.random() - 0.5) * 18}px)`;
           p.style.fill = `hsl(${Math.random() * 360}, 85%, 55%)`;
         } else {
           p.style.transform = '';
-          p.style.fill = origColor;
+          p.style.fill = origColors[i];
         }
       });
-      if (count >= 15) {
-        clearInterval(glitch);
-        moneta.style.transform = origTransform;
-        paths.forEach(p => {
+      if (glitchFrame >= 15) {
+        glitching = false;
+        glitchPaths.forEach((p, i) => {
           p.style.transition = 'transform 0.12s, fill 0.12s';
           p.style.transform = '';
-          p.style.fill = origColor;
+          p.style.fill = origColors[i];
         });
       }
-    }, 18);
+    }
+
+    moneta.style.transform = transform;
+    requestAnimationFrame(animateMoneta);
+  }
+  animateMoneta();
+
+  moneta.addEventListener('click', function() {
+    if (glitching) return;
+    glitching = true;
+    glitchFrame = 0;
   });
 </script>
 </body>
